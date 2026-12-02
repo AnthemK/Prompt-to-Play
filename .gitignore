@@ -63,3 +63,6 @@ coverage.xml
 /forum-task-runner/.data/
 /forum-task-runner/.private/
 /forum-task-runner/.test-output/
+
+# Independent repositories prepared for the four-repository migration
+/.repository-split/
