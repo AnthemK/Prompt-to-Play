@@ -13,12 +13,12 @@
     {
       "state": "review",
       "frames": [
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/00.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/01.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/02.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/03.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/04.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/review/frames/review/05.png"
+        "qa/rows/review/frames/review/00.png",
+        "qa/rows/review/frames/review/01.png",
+        "qa/rows/review/frames/review/02.png",
+        "qa/rows/review/frames/review/03.png",
+        "qa/rows/review/frames/review/04.png",
+        "qa/rows/review/frames/review/05.png"
       ],
       "method": "components"
     }

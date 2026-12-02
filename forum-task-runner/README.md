@@ -1,5 +1,7 @@
 # 本地论坛任务工具
 
+搬迁前先停止服务并撤销旧自启动，在新位置验证后再安装自启动；详见[项目搬迁指南](../RELOCATION.md)。Node.js、npm 和系统 Edge 属于外部程序；`.browsers/` 可通过 `npm run browser:install` 重建。`start.command` 在 PATH 没有 Node 时会尝试本机 Codex 运行时作为兼容回退，新机器建议安装 Node.js 24+。
+
 已实现首版本地网页工具（2026-10-21）：Playwright 浏览器操作、共享 Cookie 的 HTTP 步骤、每日/每周调度、本地加密登录态、运行记录及重复执行防护。SJMC 已验证登录态复用与已签到识别；次日自动提交及 Windows 尚未实机验证。
 
 ## 在这台 Mac 体验

@@ -8,7 +8,7 @@
 在 macOS + VS Code 终端中执行：
 
 ```bash
-cd /Users/liwenzhong/Desktop/Working/VSCode/Snake
+cd Snake
 python3 -m http.server 8765
 ```
 

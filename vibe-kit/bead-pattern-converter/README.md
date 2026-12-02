@@ -2,7 +2,7 @@
 
 Convert a color image into a bead-art pattern with a fixed grid, palette-matched color codes, and a materials summary.
 
-For a user-facing quick-start guide, see [USER_GUIDE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/vibe-kit/bead-pattern-converter/USER_GUIDE.md).
+For a user-facing quick-start guide, see [USER_GUIDE.md](USER_GUIDE.md).
 
 ## Purpose
 
@@ -118,15 +118,20 @@ V1 is considered complete because it now provides:
 
 ## Smoke Test
 
+Relocation and environment setup are covered in the [repository relocation guide](../../RELOCATION.md). Run the commands below from this tool directory; replace the example image with an existing image in `samples/`.
+
 A repeatable command-line smoke test is included for validating the conversion
 pipeline with a real image.
+
+Install Node.js and run `npm install` in this directory before the smoke test.
+The `sharp` dependency is declared in `package.json`; no Codex runtime is required.
 
 Example:
 
 ```bash
-/Users/liwenzhong/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
+node \
   scripts/smoke-test.mjs \
-  /absolute/path/to/source-image.jpg \
+  samples/source-image.jpg \
   48 \
   48
 ```
@@ -211,7 +216,7 @@ core mapping rules during refactors.
 Run:
 
 ```bash
-/Users/liwenzhong/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
+node \
   scripts/regression-test.mjs
 ```
 

@@ -13,12 +13,12 @@
     {
       "state": "waiting",
       "frames": [
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/00.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/01.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/02.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/03.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/04.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/waiting/frames/waiting/05.png"
+        "qa/rows/waiting/frames/waiting/00.png",
+        "qa/rows/waiting/frames/waiting/01.png",
+        "qa/rows/waiting/frames/waiting/02.png",
+        "qa/rows/waiting/frames/waiting/03.png",
+        "qa/rows/waiting/frames/waiting/04.png",
+        "qa/rows/waiting/frames/waiting/05.png"
       ],
       "method": "components"
     }

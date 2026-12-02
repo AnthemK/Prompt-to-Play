@@ -17,8 +17,8 @@
 - [05-正文/README.md](05-正文/README.md)：正文草稿。
 - [06-修订/README.md](06-修订/README.md)：修订记录。
 - [07-发布/README.md](07-发布/README.md)：对外材料。
-- [08-experimental-writing/README.md](08-experimental-writing/README.md)：实验性写作运行区。
-- [09-cache/README.md](09-cache/README.md)：临时上下文缓存。
+- `08-experimental-writing/README.md`：本地可选的实验性写作运行区，不随 Git 分发。
+- `09-cache/README.md`：本地可选的临时上下文缓存，不随 Git 分发。
 
 `08-experimental-writing/` 与 `09-cache/` 是运行层，不作为正式设定出处。
 

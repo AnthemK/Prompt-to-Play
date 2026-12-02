@@ -13,14 +13,14 @@
     {
       "state": "running-right",
       "frames": [
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/00.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/01.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/02.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/03.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/04.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/05.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/06.png",
-        "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/qa/rows/running-right/frames/running-right/07.png"
+        "qa/rows/running-right/frames/running-right/00.png",
+        "qa/rows/running-right/frames/running-right/01.png",
+        "qa/rows/running-right/frames/running-right/02.png",
+        "qa/rows/running-right/frames/running-right/03.png",
+        "qa/rows/running-right/frames/running-right/04.png",
+        "qa/rows/running-right/frames/running-right/05.png",
+        "qa/rows/running-right/frames/running-right/06.png",
+        "qa/rows/running-right/frames/running-right/07.png"
       ],
       "method": "components"
     }

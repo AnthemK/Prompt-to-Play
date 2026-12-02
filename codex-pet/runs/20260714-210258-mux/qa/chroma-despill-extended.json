@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "input": "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/final/spritesheet-extended.png",
-  "output": "/Users/liwenzhong/Documents/Pet/runs/20260714-210258-mux/final/spritesheet-extended.png",
+  "input": "final/spritesheet-extended.png",
+  "output": "final/spritesheet-extended.png",
   "chroma_key": "#FF00FF",
   "algorithm": "edge-local-chroma-spill-suppression",
   "strength": 1,

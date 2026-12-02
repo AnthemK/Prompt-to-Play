@@ -196,12 +196,12 @@ Current active milestone in `TODO.md`:
 
 ## Files Worth Knowing First
 
-- [README.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/README.md)
-- [TODO.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/TODO.md)
-- [docs/TECHNICAL_OVERVIEW.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/docs/TECHNICAL_OVERVIEW.md)
-- [docs/ARCHITECTURE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/docs/ARCHITECTURE.md)
-- [docs/RUNTIME_STATE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/docs/RUNTIME_STATE.md)
-- [backend/stories/README.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/backend/stories/README.md)
+- [README.md](README.md)
+- [TODO.md](TODO.md)
+- [docs/TECHNICAL_OVERVIEW.md](docs/TECHNICAL_OVERVIEW.md)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [docs/RUNTIME_STATE.md](docs/RUNTIME_STATE.md)
+- [backend/stories/README.md](backend/stories/README.md)
 
 ## Directory Snapshot
 

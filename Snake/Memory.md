@@ -7,7 +7,7 @@
 ## 1. 项目定位
 
 - 项目名称：`Snake Game`
-- 路径：`/Users/liwenzhong/Desktop/Working/VSCode/Snake`
+- 路径：`Snake`
 - 技术栈：原生 `HTML + CSS + JavaScript`
 - 约束：
   - 不使用第三方前端框架/构建工具/游戏引擎
@@ -108,7 +108,7 @@
 ## 6. 运行方式
 
 ```bash
-cd /Users/liwenzhong/Desktop/Working/VSCode/Snake
+cd Snake
 python3 -m http.server 8765
 ```
 

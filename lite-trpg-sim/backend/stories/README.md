@@ -14,7 +14,7 @@ Use it to answer:
 - What is the safest author workflow?
 - What mistakes should I avoid?
 
-If you only need field names and supported kinds, jump to [STORY_INTERFACE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/backend/stories/STORY_INTERFACE.md).
+If you only need field names and supported kinds, jump to [STORY_INTERFACE.md](STORY_INTERFACE.md).
 
 ## Fast Start
 
@@ -43,7 +43,7 @@ Only after that, expand branches, encounters, and polish.
 ## Recommended Reading Order
 
 1. this file
-2. [STORY_INTERFACE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/backend/stories/STORY_INTERFACE.md)
+2. [STORY_INTERFACE.md](STORY_INTERFACE.md)
 3. one existing playable story pack
 4. `demo/story.json` if you want the widest mechanics coverage
 
@@ -260,7 +260,7 @@ Patterns to avoid:
 
 ## Rules Authoring Heuristics
 
-You do not need to memorize every field. Use [STORY_INTERFACE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/backend/stories/STORY_INTERFACE.md) as the contract reference.
+You do not need to memorize every field. Use [STORY_INTERFACE.md](STORY_INTERFACE.md) as the contract reference.
 
 At the authoring level, the main distinction is:
 
@@ -405,6 +405,6 @@ Use the demo story for:
 If story-facing behavior changes, update both:
 
 - this guide
-- [STORY_INTERFACE.md](/Users/liwenzhong/Desktop/Working/VSCode/prompt-to-play/lite-trpg-sim/backend/stories/STORY_INTERFACE.md)
+- [STORY_INTERFACE.md](STORY_INTERFACE.md)
 
 They serve different purposes and should stay aligned.

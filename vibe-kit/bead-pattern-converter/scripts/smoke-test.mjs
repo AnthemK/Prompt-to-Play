@@ -1,4 +1,4 @@
-import sharp from "/Users/liwenzhong/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/lib/index.js";
+import sharp from "sharp";
 
 import { loadPaletteById } from "../src/palette.js";
 import { buildPatternFromPixels, normalizeTargetSize } from "../src/pattern-core.js";

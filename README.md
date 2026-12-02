@@ -1,5 +1,9 @@
 # prompt-to-play
 
+Moving this folder? Follow the [relocation guide](RELOCATION.md) for dependencies, private data, checks and service startup.
+
+Tools: [photo-to-jpg](photo-to-jpg/README.md) · [bead pattern converter](vibe-kit/bead-pattern-converter/README.md) · [forum task runner](forum-task-runner/README.md) · [NewsTrace](news-trace/README.md) · [desktop pet archive](codex-pet/README.md).
+
 A collection of AI-generated mini-games built primarily through natural-language instructions, with little to no manual coding.
 
 ## Overview
