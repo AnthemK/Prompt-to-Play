@@ -1,31 +1,31 @@
 # Snake Game
 
-使用原生 HTML、CSS 和 JavaScript 实现的贪吃蛇，无第三方依赖和构建步骤。
+A classic snake game built with plain HTML, CSS, and JavaScript. No third-party dependencies or build step are required.
 
-## 启动
+## Run
 
-需要 Python 3 和浏览器。从仓库根目录执行：
+You need Python 3 and a browser. From the repository root:
 
 ```sh
 cd Snake
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:8765/index.html>，结束时在终端按 `Ctrl+C`。
-也可直接打开 `index.html`，本地 HTTP 服务更适合开发与检查。
+Open <http://127.0.0.1:8765/index.html>. Press `Ctrl+C` in the terminal to stop the server.
+You can also open `index.html` directly; a local HTTP server is preferable for development and review.
 
-## 操作
+## Controls
 
-- 方向键或 WASD 移动，不能直接反向掉头。
-- P 或 Pause/Continue 按钮暂停、继续。
-- 吃到食物增长并得 1 分，撞墙或自身结束。
-- Restart 开始新一局，不清空最高分。
-- Difficulty 调整速度；Theme 切换草地、夜色和日落主题。
-- Sound 开关控制吃食物、暂停和结束音效；浏览器可能需要先进行一次用户交互才能播放声音。
+- Move with the arrow keys or WASD. Immediate reversal is disabled.
+- Press P or use Pause/Continue to pause and resume.
+- Eat food to grow and score one point. Hitting a wall or yourself ends the game.
+- Restart begins a new round without clearing the best score.
+- Difficulty changes the speed; Theme selects Meadow, Midnight, or Sunset.
+- Sound toggles food, pause, and game-over effects. The browser may require an initial user interaction before playing audio.
 
-最高分、主题和音效偏好通过浏览器 `localStorage` 保存；清除站点数据会清除这些记录。
+The best score, theme, and sound preference are stored in browser `localStorage`. Clearing site data removes these records.
 
-## 维护
+## Maintenance
 
-[index.html](index.html) 定义页面，[style.css](style.css) 定义样式，[game.js](game.js) 实现游戏逻辑，[assets/](assets/) 保存 SVG 素材。
-开发状态、实现细节与回归检查见 [Memory.md](Memory.md)。
+[index.html](index.html) defines the page, [style.css](style.css) defines its appearance, [game.js](game.js) implements the game, and [assets/](assets/) contains SVG artwork.
+See [Memory.md](Memory.md) for development status, implementation details, and regression checks.

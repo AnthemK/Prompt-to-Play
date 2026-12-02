@@ -1,38 +1,29 @@
-# 宠物素材归档
+# Pet Asset Archive
 
-本目录保存宠物的设计素材、精灵图和验证记录。它是项目素材归档，不代表当前应用中已安装或启用的宠物。
+Design assets, sprite sheets, and validation records for pets. This archive does not indicate which pet is currently installed or active in an application.
 
-## 现有记录
+## Existing Run
 
-当前运行目录：[20260714-210258-mux](runs/20260714-210258-mux/)。
+Run directory: [20260714-210258-mux](runs/20260714-210258-mux/).
 
-| 内容 | 位置 |
+| Contents | Location |
 | --- | --- |
-| 制作请求 | [pet_request.json](runs/20260714-210258-mux/pet_request.json) |
-| 最终扩展精灵图 | [spritesheet-extended.webp](runs/20260714-210258-mux/final/spritesheet-extended.webp) |
-| 图集元数据 | [spritesheet-extended.json](runs/20260714-210258-mux/final/spritesheet-extended.json) |
-| 验证结果 | [validation-extended.json](runs/20260714-210258-mux/final/validation-extended.json) |
-| 图集预览 | [contact-sheet-extended.png](runs/20260714-210258-mux/qa/contact-sheet-extended.png) |
-| 制作与检查记录 | [qa/](runs/20260714-210258-mux/qa/) |
+| Creation request | [pet_request.json](runs/20260714-210258-mux/pet_request.json) |
+| Final extended sprite sheet | [spritesheet-extended.webp](runs/20260714-210258-mux/final/spritesheet-extended.webp) |
+| Sheet metadata | [spritesheet-extended.json](runs/20260714-210258-mux/final/spritesheet-extended.json) |
+| Validation results | [validation-extended.json](runs/20260714-210258-mux/final/validation-extended.json) |
+| Sheet preview | [contact-sheet-extended.png](runs/20260714-210258-mux/qa/contact-sheet-extended.png) |
+| Production and review records | [qa/](runs/20260714-210258-mux/qa/) |
 
-## 目录约定
+Resource paths in archived records are relative to their run directory. Use a new run directory for new work to avoid overwriting earlier deliverables.
 
-- `references/`：参考图。
-- `prompts/`、`imagegen-jobs.json`：生成提示和任务记录。
-- `decoded/`、`frames/`：行条和单帧素材。
-- `final/`：最终图集、元数据及历史中间图集。
-- `qa/`：预览和检查结果。
+## Original Generation and Installation Workflow
 
-记录中的相对资源路径以所属运行目录解析。保留既有记录以便复查；新增制作使用新的运行目录，避免覆盖旧交付物。
-这些文件记录制作当时的格式与流程，后续制作或安装应遵循当前使用的宠物工具说明。
+The following preserves the original Codex v2 workflow used by this project. Paths and installation commands describe that environment; follow the current pet tooling instructions when producing or installing a new pet.
 
-## 原有生成与安装流程
+### Deliverables
 
-这个目录用于保存 Codex 桌面宠物的设计资料、生成记录和最终资源。本文描述的是通用的 Codex v2 宠物生成与安装流程，不绑定某一只宠物或某台电脑。
-
-### 最终交付物
-
-一个可安装的 v2 宠物由以下文件组成：
+An installable v2 pet consists of:
 
 ```text
 <pet-id>/
@@ -40,83 +31,70 @@
 └── spritesheet.webp
 ```
 
-其中 `pet.json` 必须声明 `spriteVersionNumber: 2`。`spritesheet.webp` 是一个 8 列 × 11 行的透明精灵图：每格 `192 × 208` 像素，完整尺寸为 `1536 × 2288` 像素。
+`pet.json` declares `spriteVersionNumber: 2`. The transparent sprite sheet has 8 columns and 11 rows, with 192 × 208 pixel cells and a total size of 1536 × 2288 pixels.
 
-前 9 行是常规动画（idle、左右拖拽跑动、waving、jumping、failed、waiting、running、review）；最后 2 行提供 16 个顺时针视线方向。8 × 9 的常规动画图仅用于中间检查，不能作为新宠物安装。
+The first nine rows contain regular animations: idle, left/right dragging runs, waving, jumping, failed, waiting, running, and review. The final two rows contain 16 clockwise look directions. An 8 × 9 animation sheet is an intermediate review artifact, not the complete installation sheet.
 
-### 默认目录
+### Original Environment Paths
 
-归档记录中的本地资源路径相对于所属的 `runs/<run-id>/` 目录解析。临时图像生成来源已改为项目中保存的输出副本；安装位置仍按下表的 Codex 环境目录解析。
+`${CODEX_HOME:-$HOME/.codex}` uses `CODEX_HOME` when set, otherwise `$HOME/.codex`.
 
-以下是 Codex 与 `hatch-pet` 流程默认使用的目录。`${CODEX_HOME:-$HOME/.codex}` 表示优先使用已设置的 `CODEX_HOME`，否则使用 `$HOME/.codex`。
+| Purpose | Original location |
+| --- | --- |
+| Codex data root | `${CODEX_HOME:-$HOME/.codex}` |
+| Pet generation specification and tools | `${CODEX_HOME:-$HOME/.codex}/skills/hatch-pet/` |
+| Image generation instructions | `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/` |
+| Temporary generated images | `${CODEX_HOME:-$HOME/.codex}/generated_images/` |
+| Installed custom pet | `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` |
 
-| 用途 | 默认位置 | 说明 |
-| --- | --- | --- |
-| Codex 数据根目录 | `${CODEX_HOME:-$HOME/.codex}` | 所有下列 Codex 专用目录的根目录。 |
-| 宠物生成规范与脚本 | `${CODEX_HOME:-$HOME/.codex}/skills/hatch-pet/` | 含 `scripts/`、`references/` 等确定性组装、验证与 QA 工具。 |
-| 图像生成工具规范 | `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/` | 生成宠物原图时遵循的图像生成工作流。 |
-| 图像生成临时输出 | `${CODEX_HOME:-$HOME/.codex}/generated_images/` | 图像工具的临时文件；选中的图复制进运行目录后可清理。 |
-| 已安装自定义宠物 | `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` | Codex 实际读取的安装目录，内含 `pet.json` 与 `spritesheet.webp`。 |
-
-运行过程目录并没有由系统强制规定的默认位置：生成时通过 `--output-dir` 指定。为便于把素材和记录放在项目中，本仓库建议采用：
+Selected generated images are copied into the run archive. The production output directory is chosen with `--output-dir`; this project uses:
 
 ```text
 $PROJECT_ROOT/codex-pet/runs/<YYYYMMDD-HHMMSS>-<pet-id>/
 ```
 
-其中 `$PROJECT_ROOT` 是本仓库根目录。不要把工作目录误当作安装目录；只有复制到 `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` 后，宠物才会被 Codex 使用。
+`$PROJECT_ROOT` means this repository's root. A production directory and an installation directory serve different purposes. In the original workflow, the application reads the paired files from its pet installation directory.
 
-### 通用生成流程
+### Generation Steps
 
-1. 定义宠物
-   确定 `pet-id`、显示名称、简介、视觉风格和参考图。没有参考图时，先生成一张主形象，作为后续所有动画的统一视觉依据。
+1. **Define the pet.** Choose its ID, display name, description, visual style, and reference image. If there is no reference, create a canonical base image to guide every animation.
+2. **Create a run directory.** Save the request, prompts, references, outputs, and QA records under `codex-pet/runs/`. Produce intermediate files here rather than in the installation directory.
+3. **Generate and review nine animation rows.** Keep silhouette, face, materials, colors, and props consistent. Mirror `running-right` into `running-left` only when doing so preserves identity and prop meaning. Check frame counts, cropping, backgrounds, connected shapes, and continuity.
+4. **Generate and review 16 look directions.** Establish up, screen-right, down, and screen-left anchors, then produce two rows of eight clockwise directions. Express direction through natural head, eye, body, or accessory motion rather than rotating the whole image.
+5. **Assemble, clean, and validate.** The original `hatch-pet` tools assemble an 8 × 11 sheet. Apply transparency/chroma cleanup once to the final sheet. Check dimensions, v2 structure, animation previews, look continuity, and an independent direction-semantics review. Resolve blocking issues before packaging.
+6. **Install.** Place the validated sheet and matching `pet.json` together in the installation directory. Appearance or motion changes require reassembly and validation of the complete sheet before replacement.
 
-2. 建立运行目录
-   在 `codex-pet/runs/` 下创建本次运行目录，保存请求信息、提示词、参考图、生成结果和 QA 记录。不要直接在安装目录中制作或修改中间文件。
-
-3. 生成并检查 9 行常规动画
-   每一行都保持相同的轮廓、脸部、材质、配色与道具；其中 `running-left` 只有在镜像不会改变身份特征或道具语义时，才可由已验证的 `running-right` 确定性镜像得到。逐行检查帧数、裁切、背景、连通性与动画连续性。
-
-4. 生成并检查 16 个视线方向
-   先确认上、屏幕右、下、屏幕左四个基准方向，再按顺时针顺序生成两行各 8 格的连续视线动作。方向表现应来自宠物自然的头部、眼睛、身体或附属物运动，而非简单旋转整张精灵图。
-
-5. 组装、清理与 QA
-   用 `hatch-pet` 提供的脚本将帧组装成 8 × 11 图集，并只在最终图集上执行一次透明背景/chroma 清理。验证尺寸、v2 结构、常规动画预览、16 方向连续性，以及独立的方向语义检查；所有硬性问题修复后才能打包。
-
-6. 安装
-   将通过验证的 `spritesheet.webp` 与对应的 `pet.json` 一起放入安装目录。若更新外观或动作，应重新组装并验证完整图集后再覆盖安装文件。
-
-### 推荐的运行目录结构
+### Run Directory Structure
 
 ```text
 codex-pet/runs/<timestamp>-<pet-id>/
-├── pet_request.json          # 名称、描述、风格、chroma key 等请求信息
-├── imagegen-jobs.json        # 图像任务与依赖关系
-├── references/               # 用户参考图、canonical base、布局参考
-├── prompts/                  # 每个图像任务的提示词
-├── decoded/                  # 已选定并复制进来的原始生成图/行条
-├── frames/                   # 从常规动画行提取的帧
-├── qa/                       # contact sheet、预览、方向与验证报告
-└── final/                    # 最终 spritesheet 与 validation JSON
+├── pet_request.json          # Name, description, style, chroma key
+├── imagegen-jobs.json        # Generation jobs and dependencies
+├── references/               # User reference, canonical base, layout guides
+├── prompts/                  # Prompts for individual jobs
+├── decoded/                  # Selected generated images and animation strips
+├── frames/                   # Extracted animation frames
+├── qa/                       # Contact sheets, previews, review reports
+└── final/                    # Final sheets and validation metadata
 ```
 
-完成并安装后，至少保留 `final/spritesheet-extended.webp`、`final/validation-extended.json` 及 `qa/` 中的关键检查报告。提示词、布局参考、行条、单帧和中间 8 × 9 图集可在不再需要排错时清理。
+After installation, retain at least `final/spritesheet-extended.webp`, `final/validation-extended.json`, and key QA reports. Prompts, layout guides, strips, individual frames, and intermediate 8 × 9 sheets can be cleaned up when no longer needed for diagnosis.
 
-### 安装格式与命令
+### Installation Format and Commands
 
-`pet.json` 的最小格式如下：
+Minimal `pet.json`:
 
 ```json
 {
   "id": "<pet-id>",
-  "displayName": "<显示名称>",
-  "description": "<一句话描述>",
+  "displayName": "<display name>",
+  "description": "<one-sentence description>",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }
 ```
 
-当最终图集已通过验证时，可按以下方式安装：
+The original installation commands, after validating the final sheet:
 
 ```bash
 PET_ID="<pet-id>"
@@ -127,15 +105,16 @@ mkdir -p "$PET_DIR"
 cp "$RUN_DIR/final/spritesheet-extended.webp" "$PET_DIR/spritesheet.webp"
 ```
 
-随后将该宠物对应的 `pet.json` 写入 `$PET_DIR/pet.json`。两个文件必须成对更新。
+Write the matching `pet.json` to `$PET_DIR/pet.json`. Update both files together.
 
-### 更新与卸载
+### Updates and Removal
 
-- 更新：保留旧运行目录用于追溯；在新的运行目录中完成生成和 QA，再覆盖 `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` 内的两个安装文件。
-- 卸载：删除该宠物自己的安装目录即可，不会影响运行记录或其他宠物。
+For an update, preserve the earlier run for reference, generate and validate a new complete sheet in a new run directory, then replace the paired installation files.
+
+The original removal command deletes only the selected installation directory, leaving archived runs and other pets intact:
 
 ```bash
 rm -rf "${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>"
 ```
 
-如果安装后界面未立即刷新，可重新加载 Codex 窗口或重启相关任务。
+If changes are not immediately visible, the original workflow suggests reloading the Codex window or restarting the relevant task.
