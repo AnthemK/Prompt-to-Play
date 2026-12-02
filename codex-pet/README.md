@@ -1,8 +1,36 @@
-# Codex 桌面宠物
+# 宠物素材归档
+
+本目录保存宠物的设计素材、精灵图和验证记录。它是项目素材归档，不代表当前应用中已安装或启用的宠物。
+
+## 现有记录
+
+当前运行目录：[20260714-210258-mux](runs/20260714-210258-mux/)。
+
+| 内容 | 位置 |
+| --- | --- |
+| 制作请求 | [pet_request.json](runs/20260714-210258-mux/pet_request.json) |
+| 最终扩展精灵图 | [spritesheet-extended.webp](runs/20260714-210258-mux/final/spritesheet-extended.webp) |
+| 图集元数据 | [spritesheet-extended.json](runs/20260714-210258-mux/final/spritesheet-extended.json) |
+| 验证结果 | [validation-extended.json](runs/20260714-210258-mux/final/validation-extended.json) |
+| 图集预览 | [contact-sheet-extended.png](runs/20260714-210258-mux/qa/contact-sheet-extended.png) |
+| 制作与检查记录 | [qa/](runs/20260714-210258-mux/qa/) |
+
+## 目录约定
+
+- `references/`：参考图。
+- `prompts/`、`imagegen-jobs.json`：生成提示和任务记录。
+- `decoded/`、`frames/`：行条和单帧素材。
+- `final/`：最终图集、元数据及历史中间图集。
+- `qa/`：预览和检查结果。
+
+记录中的相对资源路径以所属运行目录解析。保留既有记录以便复查；新增制作使用新的运行目录，避免覆盖旧交付物。
+这些文件记录制作当时的格式与流程，后续制作或安装应遵循当前使用的宠物工具说明。
+
+## 原有生成与安装流程
 
 这个目录用于保存 Codex 桌面宠物的设计资料、生成记录和最终资源。本文描述的是通用的 Codex v2 宠物生成与安装流程，不绑定某一只宠物或某台电脑。
 
-## 最终交付物
+### 最终交付物
 
 一个可安装的 v2 宠物由以下文件组成：
 
@@ -16,7 +44,7 @@
 
 前 9 行是常规动画（idle、左右拖拽跑动、waving、jumping、failed、waiting、running、review）；最后 2 行提供 16 个顺时针视线方向。8 × 9 的常规动画图仅用于中间检查，不能作为新宠物安装。
 
-## 默认目录
+### 默认目录
 
 归档记录中的本地资源路径相对于所属的 `runs/<run-id>/` 目录解析。临时图像生成来源已改为项目中保存的输出副本；安装位置仍按下表的 Codex 环境目录解析。
 
@@ -38,7 +66,7 @@ $PROJECT_ROOT/codex-pet/runs/<YYYYMMDD-HHMMSS>-<pet-id>/
 
 其中 `$PROJECT_ROOT` 是本仓库根目录。不要把工作目录误当作安装目录；只有复制到 `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` 后，宠物才会被 Codex 使用。
 
-## 通用生成流程
+### 通用生成流程
 
 1. 定义宠物
    确定 `pet-id`、显示名称、简介、视觉风格和参考图。没有参考图时，先生成一张主形象，作为后续所有动画的统一视觉依据。
@@ -58,7 +86,7 @@ $PROJECT_ROOT/codex-pet/runs/<YYYYMMDD-HHMMSS>-<pet-id>/
 6. 安装
    将通过验证的 `spritesheet.webp` 与对应的 `pet.json` 一起放入安装目录。若更新外观或动作，应重新组装并验证完整图集后再覆盖安装文件。
 
-## 推荐的运行目录结构
+### 推荐的运行目录结构
 
 ```text
 codex-pet/runs/<timestamp>-<pet-id>/
@@ -74,7 +102,7 @@ codex-pet/runs/<timestamp>-<pet-id>/
 
 完成并安装后，至少保留 `final/spritesheet-extended.webp`、`final/validation-extended.json` 及 `qa/` 中的关键检查报告。提示词、布局参考、行条、单帧和中间 8 × 9 图集可在不再需要排错时清理。
 
-## 安装格式与命令
+### 安装格式与命令
 
 `pet.json` 的最小格式如下：
 
@@ -101,7 +129,7 @@ cp "$RUN_DIR/final/spritesheet-extended.webp" "$PET_DIR/spritesheet.webp"
 
 随后将该宠物对应的 `pet.json` 写入 `$PET_DIR/pet.json`。两个文件必须成对更新。
 
-## 更新与卸载
+### 更新与卸载
 
 - 更新：保留旧运行目录用于追溯；在新的运行目录中完成生成和 QA，再覆盖 `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` 内的两个安装文件。
 - 卸载：删除该宠物自己的安装目录即可，不会影响运行记录或其他宠物。

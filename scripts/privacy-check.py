@@ -3,7 +3,9 @@
 import re
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
 
 PREFIX = 'forum-task-runner/'
 PRIVATE_DIRS = {'.data', '.private', '.test-output', 'backups', 'exports', 'profiles',
@@ -20,7 +22,7 @@ SECRETS = [
 ]
 
 def git(*args):
-    return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
+    return subprocess.check_output(['git', '-C', str(ROOT), *args], stderr=subprocess.DEVNULL)
 
 def reason(path, content):
     parts=PurePosixPath(path).parts
@@ -33,7 +35,7 @@ def reason(path, content):
 
 def scan(mode):
     if mode=='--history':
-        refs=git('rev-list','--all','--',PREFIX).decode().splitlines()
+        refs=git('rev-list','--all','--full-history','--',PREFIX).decode().splitlines()
     else: refs=['HEAD'] if mode=='--head' else [None]
     failures=set();seen=set()
     for ref in refs:
@@ -55,10 +57,12 @@ def scan(mode):
     if failures:
         print('隐私检查未通过。请清理暂存区/历史，不要绕过检查。',file=sys.stderr)
         return 1
-    print('隐私检查通过：'+('本项目全部本地引用历史' if mode=='--history' else '本项目暂存内容' if mode=='--staged' else '本项目 HEAD'))
+    print('隐私检查通过：'+('本项目全部本地引用历史' if mode=='--history' else '本项目暂存内容' if mode=='--staged' else '本项目 HEAD')+f'；检查 {len(seen)} 个文件对象')
     return 0
 
 if __name__=='__main__':
+    if len(sys.argv)>2 or (len(sys.argv)==2 and sys.argv[1] not in ('--staged','--head','--history')):
+        print('用法: privacy-check.py [--staged|--head|--history]',file=sys.stderr);sys.exit(2)
     try: sys.exit(scan(sys.argv[1] if len(sys.argv)>1 else '--staged'))
     except (subprocess.CalledProcessError,UnicodeError,IndexError):
         print('隐私检查无法完成，拒绝继续。',file=sys.stderr);sys.exit(2)

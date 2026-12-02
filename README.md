@@ -1,26 +1,29 @@
 # Prompt to Play
 
-以自然语言驱动开发的小游戏、文字冒险和桌面宠物项目。
+以自然语言驱动开发的小游戏、文字冒险和宠物素材项目。
 
-| 项目 | 内容 |
+| 项目 | 内容与入口 |
 | --- | --- |
-| [Snake](Snake/README.md) | 浏览器贪吃蛇 |
-| [轻量跑团模拟器](lite-trpg-sim/README.md) | 单机文字冒险与故事包 |
-| [Codex 桌面宠物](codex-pet/README.md) | 宠物素材、精灵图及制作记录 |
-| [共享经验](Skills/README.md) | 跨游戏项目的开发与文档经验 |
+| [Snake](Snake/README.md) | 无构建依赖的浏览器贪吃蛇 |
+| [轻量跑团模拟器](lite-trpg-sim/README.md) | 本地文字冒险、故事包与存档 |
+| [Codex 宠物素材](codex-pet/README.md) | 精灵图、设计素材和验证记录 |
+| [共享经验](Skills/README.md) | 可复用的开发与文档维护经验 |
 
-## 独立项目
+运行要求和启动命令见各子项目 README。命令中的相对路径以各文档标明的执行目录为准。
 
-- [Vibe Kit](https://github.com/AnthemK/vibe-kit)：拼豆、图片转换与论坛任务等工具。
-- [Imagined Worlds](https://github.com/AnthemK/imagined-worlds)：小说、世界设定和创作流程，私有仓库。
-- [NewsTrace](https://github.com/AnthemK/news-trace)：新闻追踪、研究及简报，私有仓库。
+## 其他独立项目
 
-四个仓库已在 Projects 下平级放置。原项目保留 SHA-1；三个新仓库使用 SHA-256，均通过 SSH 连接各自远端。
+- [Vibe Kit](https://github.com/AnthemK/vibe-kit)：拼豆、图片转换与论坛工具。
+- [Imagined Worlds](https://github.com/AnthemK/imagined-worlds)：小说、世界设定和创作流程。
+- [NewsTrace](https://github.com/AnthemK/news-trace)：新闻追踪、研究与简报。
 
-## 本轮拆分状态
+上述内容已从本工作区移出，后续在各自仓库维护。
+清理前的 Git 跟踪内容保存在 [归档标签](https://github.com/AnthemK/Prompt-to-Play/tree/archive/full-original-before-cleanup-2026-12-02)；该快照已包含拆分说明，但尚未删除旧目录，不包含未跟踪或被忽略的本地数据。
 
-三个新仓库的初始历史已推送，后续本地提交尚未推送。全部本地文件与未跟踪数据已核验，平级放置已完成，详细状态见
-[拆分与核验报告](REPOSITORY_SPLIT.md)。原目录中的工具、小说与新闻内容仍保留，等待用户最后复核后再决定删除。
+## 历史隐私检查
 
-运行方式见各游戏 README；移动文件夹见 [搬迁说明](RELOCATION.md)。
-本仓库沿用 [MIT License](LICENSE)，第三方素材遵循各自的权利声明。
+[scripts/privacy-check.py](scripts/privacy-check.py) 检查原 `forum-task-runner/` 的 Git 内容，不覆盖整个仓库。
+在本仓库根目录执行 `python3 scripts/privacy-check.py --history` 可扫描其历史。
+本机提交与推送钩子已接入此脚本；钩子不会随克隆自动安装。
+
+本仓库采用 [MIT License](LICENSE)，第三方素材遵循各自的权利声明。

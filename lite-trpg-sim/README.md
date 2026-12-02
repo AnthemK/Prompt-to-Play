@@ -14,7 +14,7 @@
 
 ### macOS 推荐方式
 
-在项目根目录直接双击：
+在 `lite-trpg-sim/` 文件夹中双击：
 
 - `launch_game.command`
 
@@ -26,9 +26,10 @@
 
 ### 命令行方式
 
-如果你更习惯用终端，在项目根目录执行：
+需要 Python 3 和浏览器。从仓库根目录执行：
 
 ```bash
+cd lite-trpg-sim
 python3 launcher.py
 ```
 
@@ -197,12 +198,12 @@ python3 launcher.py
 如果你只是游玩，到这里已经够用。  
 如果你想进一步了解项目：
 
-- 技术文档总览：`docs/TECHNICAL_OVERVIEW.md`
-- 故事作者文档：`backend/stories/README.md`
-- Demo 攻略：`backend/stories/demo/WALKTHROUGH.md`
-- 当前开发记忆：`MEMORY.md`
-- 后续迭代路线：`TODO.md`
-- 启动器图标说明：`assets/icons/README.md`
+- [技术文档总览](docs/TECHNICAL_OVERVIEW.md)
+- [故事作者文档](backend/stories/README.md)
+- [Demo 攻略](backend/stories/demo/WALKTHROUGH.md)
+- [当前开发记忆](MEMORY.md)
+- [后续迭代路线](TODO.md)
+- [启动器图标说明](assets/icons/README.md)
 
 ## 当前版本说明
 
